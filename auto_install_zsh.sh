@@ -23,15 +23,16 @@ else
 	echo "zsh is already installed"
 fi
 
-echo
+echo "change default shell to zsh"
+chsh -s $(which zsh)
 
 # run zsh_upgrade to install the rest of zsh
-if [ -f "./zsh_upgrade.sh" ]; then
-	echo "upgrading zsh ..."
-	./zsh_upgrade.sh
-else
-	echo "./zsh_upgrade.sh does not exist, unable to patch zsh"
-	exit 1
-fi
+#if [ -f "./zsh_upgrade.sh" ]; then
+#	echo "upgrading zsh ..."
+#	./zsh_upgrade.sh
+#else
+#	echo "./zsh_upgrade.sh does not exist, unable to patch zsh"
+#	exit 1
+#fi
 
 echo
