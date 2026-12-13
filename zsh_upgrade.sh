@@ -106,9 +106,24 @@ echo
 
 echo
 
+# set theme to maran (bundled with oh my zsh, no install needed)
+if grep -q '^ZSH_THEME="maran"' $zshrc_file; then
+  echo "maran theme already set"
+else
+  echo "setting ZSH_THEME to maran"
+  sed -i 's/^ZSH_THEME=".*"/ZSH_THEME="maran"/' $zshrc_file
+  if ! grep -q '^ZSH_THEME="maran"' $zshrc_file; then
+    echo "failed to set ZSH_THEME to maran in $zshrc_file"
+    exit 1
+  fi
+  echo "maran theme set"
+fi
+
+echo
+
 
 # add alias
-if ! grep -q "alias reload=" $zshrc_file; then
+if ! grep -q "^alias reload=" $zshrc_file; then
   echo "add reload alias"
   echo "" >> $zshrc_file
   echo "alias reload=\"source ~/.zshrc\"" >> $zshrc_file
@@ -116,7 +131,7 @@ else
   echo "reload alias added"
 fi
 
-if ! grep -q "alias dps=" $zshrc_file; then
+if ! grep -q "^alias dps=" $zshrc_file; then
   echo "add dps alias"
   echo "" >> $zshrc_file
   echo "alias dps='docker ps --format \"{{.ID}} {{.Names}} {{.Status}}\" | column -t'" >> $zshrc_file
@@ -124,7 +139,7 @@ else
   echo "dps alias added"
 fi
 
-if ! grep -q "alias vd=" $zshrc_file; then
+if ! grep -q "^alias vd=" $zshrc_file; then
   echo "add vd alias"
   echo "" >> $zshrc_file
   echo "alias vd=\"vim docker-compose.yaml\"" >> $zshrc_file
@@ -132,7 +147,7 @@ else
   echo "vd alias added"
 fi
 
-if ! grep -q "alias zshconfig=" $zshrc_file; then
+if ! grep -q "^alias zshconfig=" $zshrc_file; then
   echo "add zsh config alias"
   echo "" >> $zshrc_file
   echo "alias zshconfig=\"vim ~/.zshrc\"" >> $zshrc_file
